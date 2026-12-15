@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="116" viewBox="0 0 560 116" role="img" aria-labelledby="title desc">
+  <title id="title">Claude API token usage setup required</title>
+  <desc id="desc">Add the CLAUDE_ADMIN_API_KEY repository secret to enable usage updates.</desc>
+  <rect width="560" height="116" rx="12" fill="#f6f5f4"/>
+  <text x="24" y="31" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#292524">Claude API usage</text>
+  <text x="24" y="54" font-family="Arial, sans-serif" font-size="13" fill="#57534e">Setup required: add the CLAUDE_ADMIN_API_KEY secret</text>
+  <rect x="24" y="68" width="512" height="18" rx="9" fill="#e7e5e4"/>
+  <text x="24" y="105" font-family="Arial, sans-serif" font-size="11" fill="#78716c">Current-month Anthropic API tokens · 1,000,000-token target</text>
+</svg>

@@ -1,0 +1,29 @@
+name: Update Claude API usage bar
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-usage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch usage and update bar
+        env:
+          CLAUDE_ADMIN_API_KEY: ${{ secrets.CLAUDE_ADMIN_API_KEY }}
+        run: python scripts/update_claude_usage.py
+      - name: Commit updated bar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add claude-usage.svg
+          git diff --cached --quiet || git commit -m "Update Claude API usage bar"
+          git push
